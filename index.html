@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HafidzRental - Sewa Mobil</title>
+<meta name="description" content="HafidzRental: sewa mobil mudah, harga per 12 jam. Pesan cepat lewat WhatsApp.">
+<style>
+:root{--bg:#0b1220;--card:#162033;--bd:#26334b;--ac:#2563eb;--lt:#60a5fa;--tx:#e8edf7;--mut:#93a1bb;--wa:#25d366}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--lt)}
+nav{display:none;gap:22px}nav a{color:var(--mut);text-decoration:none;font-size:15px}nav a:hover{color:var(--tx)}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 18px;font:600 15px system-ui,sans-serif;background:var(--ac);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;border:1px solid var(--bd);color:var(--tx)}.btn.wa{background:var(--wa);color:#06361b}.btn.sm{padding:8px 14px}
+.hero{padding:44px 0 8px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 10px}.hero p{color:var(--mut);max-width:560px;margin:0 auto}
+section{padding:36px 0}h2.t{font-size:26px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 22px}
+.car-wrap{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.car{flex:0 0 min(310px,82%);scroll-snap-align:start;background:var(--card);border:1px solid var(--bd);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.im{aspect-ratio:4/3;background:linear-gradient(135deg,#1c2b47,#0f1a2e);display:grid;place-items:center;color:#3b4d70}
+.im img{width:100%;height:100%;object-fit:cover}.im svg{width:60%}
+.bd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bd h3{margin:0;font-size:22px}
+.ft{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-top:1px solid var(--bd);padding-top:14px;margin-top:auto}
+.ft small{color:var(--mut);display:block;font-size:13px}.pr{font-size:21px;font-weight:800;line-height:1.1}.pr span{font-size:13px;font-weight:500;color:var(--mut)}
+.nv{display:none;position:absolute;top:42%;width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:20px;cursor:pointer}
+.nv.l{left:-20px}.nv.r{right:-20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}.box b{display:block;margin-bottom:4px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0;color:var(--mut)}
+footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--wa);color:#06361b;font-weight:700;border-radius:99px;padding:13px 20px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+dialog{border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);width:min(420px,92vw);padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h3{margin:0 0 2px;font-size:21px}.mut{color:var(--mut);font-size:14px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px;color:var(--mut)}
+input,select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);color-scheme:dark}
+#total{margin:16px 0 4px;font-size:19px;font-weight:800}#err{color:#f87171;font-size:14px;min-height:20px}
+.acts{display:flex;gap:10px;margin-top:8px}.acts .btn{flex:1;text-align:center}
+@media(min-width:900px){nav{display:flex}.nv{display:block}.car{flex-basis:320px}}
+</style></head><body>
+<header><div class="w">
+ <div class="logo" id="logo"></div>
+ <nav><a href="#armada">Armada</a><a href="#kenapa">Keunggulan</a><a href="#cara">Cara Pesan</a><a href="#faq">FAQ</a></nav>
+ <a class="btn wa sm" id="hwa" target="_blank" rel="noopener">Chat WhatsApp</a>
+</div></header>
+
+<div class="hero"><div class="w"><h1>Sewa Mobil Mudah, Tinggal Pilih dan Pesan</h1><p>Pilih mobil favoritmu, isi tanggal, lalu lanjutkan pemesanan langsung lewat WhatsApp.</p></div></div>
+
+<section id="armada"><div class="w">
+ <h2 class="t">Armada Kami</h2><p class="sub">Harga sewa per 12 jam. Geser untuk melihat mobil lainnya.</p>
+ <div class="car-wrap"><button class="nv l" aria-label="Sebelumnya" id="prev">&#8249;</button><div class="track" id="track"></div><button class="nv r" aria-label="Berikutnya" id="next">&#8250;</button></div>
+</div></section>
+
+<section id="kenapa"><div class="w"><h2 class="t">Kenapa Pilih Kami</h2><p class="sub"></p><div class="grid">
+ <div class="box"><b>Pesan lewat WhatsApp</b>Tanpa daftar akun, langsung chat dengan admin.</div>
+ <div class="box"><b>Harga jelas</b>Tarif per 12 jam, mudah dihitung.</div>
+ <div class="box"><b>Unit terawat</b>Mobil bersih dan siap jalan.</div>
+ <div class="box"><b>Respon cepat</b>Admin siap membalas dan mengonfirmasi jadwal.</div>
+</div></div></section>
+
+<section id="cara"><div class="w"><h2 class="t">Cara Pesan</h2><p class="sub"></p><div class="grid">
+ <div class="box"><div class="num">1</div><b>Pilih mobil</b>Geser carousel dan tekan Pesan.</div>
+ <div class="box"><div class="num">2</div><b>Isi nama &amp; tanggal</b>Lalu konfirmasi pesanan.</div>
+ <div class="box"><div class="num">3</div><b>Lanjut ke WhatsApp</b>Pesan sudah terisi otomatis, tinggal kirim.</div>
+</div></div></section>
+
+<section id="faq"><div class="w"><h2 class="t">Pertanyaan Umum</h2><p class="sub"></p>
+ <details><summary>Apa saja syarat sewa?</summary><p>Syarat dan dokumen (KTP, SIM, dll) dikonfirmasi admin saat chat.</p></details>
+ <details><summary>Bagaimana pembayarannya?</summary><p>Pembayaran dan konfirmasi dilakukan langsung dengan admin lewat WhatsApp.</p></details>
+ <details><summary>Apakah harga sudah termasuk driver dan BBM?</summary><p>Harga sudah termasuk driver dan BBM.</p></details>
+ <details><summary>Bisa sewa lebih dari 12 jam?</summary><p>Bisa. Pilih durasi saat memesan, harga dihitung per 12 jam.</p></details>
+</div></section>
+
+<footer><div class="w"><span><b data-b></b> · Sewa mobil</span><a href="#" id="fwa2" style="color:var(--lt)" target="_blank" rel="noopener">Hubungi via WhatsApp</a></div></footer>
+<a class="fab" id="fwa" target="_blank" rel="noopener">WhatsApp</a>
+
+<dialog id="dlg">
+ <h3 id="mCar"></h3><div class="mut" id="mPrice"></div>
+ <label for="name">Nama</label><input id="name" placeholder="Nama kamu" autocomplete="name">
+ <label for="date">Tanggal pemesanan</label><input type="date" id="date"><div class="mut" id="dshow"></div>
+ <label for="dur">Durasi sewa</label><select id="dur"></select>
+ <div id="total"></div><div id="err"></div>
+ <div class="acts"><button class="btn ghost" id="cancel" type="button">Batal</button><button class="btn wa" id="ok" type="button">Konfirmasi Pesanan</button></div>
+</dialog>
+
+<script>
+/* ===== EDIT BAGIAN INI SAJA ===== */
+const CONFIG={
+  brand:"HafidzRental",
+  wa:"6285776423210",   // nomor WhatsApp admin, format 62...
+  cars:[                // price = harga sewa per 12 jam; img = path/link foto (kosong = ikon)
+    {name:"Hiace Premio",price:1300000,img:"img/hiace.webp"},
+    {name:"Innova Reborn",price:700000,img:"img/reborn.webp"},
+    {name:"Innova Zenix",price:900000,img:"img/zenix.jpg"},
+    {name:"Avanza",price:450000,img:"img/avanza.jpg"},
+  ],
+  durations:[["12 jam",1],["24 jam (1 hari)",2],["2 hari",4],["3 hari",6],["1 minggu",14]]
+};
+/* ================================= */
+const C=CONFIG,$=s=>document.querySelector(s),rp=n=>"Rp"+n.toLocaleString("id-ID");
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const wa=t=>"https://wa.me/"+C.wa+"?text="+encodeURIComponent(t);
+const SVG='<svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M8 42h104v-9l-14-5-12-13H46L32 29 8 34z"/><circle cx="32" cy="44" r="7" fill="#0f1a2e"/><circle cx="88" cy="44" r="7" fill="#0f1a2e"/></svg>';
+document.title=C.brand+" - Sewa Mobil";
+const hb=C.brand.replace(/rental$/i,"");$("#logo").append(hb,Object.assign(h("span"),{textContent:C.brand.slice(hb.length)}));
+document.querySelectorAll("[data-b]").forEach(e=>e.textContent=C.brand);
+$("#hwa").href=$("#fwa").href=$("#fwa2").href=wa("Halo Admin "+C.brand+", saya mau tanya soal sewa mobil.");
+
+C.cars.forEach(c=>{
+  const im=h("div","im");
+  if(c.img){const g=document.createElement("img");g.src=c.img;g.alt=c.name;g.loading="lazy";im.append(g)}else im.innerHTML=SVG;
+  const pr=h("div","pr",rp(c.price)+" ");pr.append(h("span","","/12 Jam"));
+  const left=h("div");left.append(h("small","","Dari"),pr);
+  const b=h("button","btn","Pesan");b.onclick=()=>openOrder(c);
+  const ft=h("div","ft");ft.append(left,b);
+  const bd=h("div","bd");bd.append(h("h3","",c.name),ft);
+  const card=h("div","car");card.append(im,bd);$("#track").append(card);
+});
+const step=()=>$("#track").firstElementChild.offsetWidth+18;
+$("#prev").onclick=()=>$("#track").scrollBy({left:-step(),behavior:"smooth"});
+$("#next").onclick=()=>$("#track").scrollBy({left:step(),behavior:"smooth"});
+
+C.durations.forEach(([t,v])=>$("#dur").append(new Option(t,v)));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+$("#date").min=iso(new Date());
+let cur=null;
+const fmt=d=>{const [y,m,x]=d.split("-");return x+"/"+m+"/"+y.slice(-2)};
+$("#date").addEventListener("input",()=>{$("#dshow").textContent=$("#date").value?"Tanggal dipilih: "+fmt($("#date").value)+" (dd/mm/yy)":""});
+const closeDlg=()=>{const d=$("#dlg");d.close?d.close():d.removeAttribute("open")};
+const total=()=>cur.price*+$("#dur").value;
+const calc=()=>$("#total").textContent="Estimasi: "+rp(total());
+function openOrder(c){cur=c;$("#mCar").textContent="Pesan "+c.name;$("#mPrice").textContent=rp(c.price)+" / 12 jam";$("#err").textContent="";calc();(()=>{const d=$("#dlg");d.showModal?d.showModal():d.setAttribute("open","")})()}
+$("#dur").oninput=calc;
+$("#cancel").onclick=()=>closeDlg();
+$("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))closeDlg()});
+$("#ok").onclick=()=>{
+  const n=$("#name").value.trim(),d=$("#date").value;
+  if(!n||!d){$("#err").textContent="Isi nama dan tanggal pemesanan dulu ya.";return}
+  const [y,m,dd]=d.split("-").map(Number);
+  const tgl=fmt(d);
+  const msg=["Halo Admin "+C.brand+", saya ingin memesan mobil.","","Nama: "+n,"Mobil: "+cur.name,"Tanggal: "+tgl,"Durasi: "+$("#dur").selectedOptions[0].text,"Estimasi harga: "+rp(total()),"","Mohon info ketersediaan. Terima kasih."].join("\n");
+  const w=window.open(wa(msg),"_blank");if(!w)location.href=wa(msg);
+  closeDlg();
+};
+</script></body></html>
